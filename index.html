@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6f2">
+<meta name="description" content="Влад + Милана. Две орбиты, одна интересная идея. Кажется, вам стоит познакомиться.">
+<title>Влад + Милана — звёзды намекают</title>
+
+<style>
+:root {
+  --bg:#f8f6f2;
+  --ink:#292a31;
+  --muted:#85838a;
+  --pink:#dfa6ad;
+  --blue:#a8bed6;
+  --line:rgba(41,42,49,.13);
+  --serif:Georgia,"Times New Roman",serif;
+}
+
+* { box-sizing:border-box; }
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:30px;
+}
+
+body {
+  margin:0;
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 12% 10%,#f3dfe1 0,transparent 34%),
+    radial-gradient(ellipse at 92% 43%,#e0eaf2 0,transparent 35%),
+    var(--bg);
+  font-family:Arial,Helvetica,sans-serif;
+  overflow-x:hidden;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:20;
+  pointer-events:none;
+  opacity:.13;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+button { font:inherit; }
+
+.container {
+  width:min(1050px,calc(100% - 44px));
+  margin:auto;
+}
+
+nav {
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+
+.logo {
+  font-family:var(--serif);
+  font-size:23px;
+}
+
+.logo span { color:var(--pink); }
+
+.nav-label {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.hero {
+  min-height:760px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  position:relative;
+  padding:80px 0;
+}
+
+.eyebrow,.section-label {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  font-family:var(--serif);
+  font-size:clamp(65px,11vw,120px);
+  font-weight:400;
+  line-height:.92;
+  letter-spacing:-7px;
+  margin:30px 0 20px;
+}
+
+.plus {
+  color:var(--pink);
+  font-style:italic;
+}
+
+.subtitle {
+  font-family:var(--serif);
+  font-style:italic;
+  color:#77747c;
+  font-size:clamp(19px,3vw,26px);
+}
+
+.identity {
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:55px;
+  margin-top:42px;
+}
+
+.person {
+  max-width:210px;
+  text-align:center;
+}
+
+.person-name {
+  font-family:var(--serif);
+  font-size:20px;
+  margin-bottom:9px;
+}
+
+.person-note {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  letter-spacing:.3px;
+}
+
+.gum {
+  border:0;
+  background:none;
+  padding:0;
+  cursor:pointer;
+  border-bottom:1px dashed var(--pink);
+  color:inherit;
+}
+
+.star-button {
+  border:0;
+  background:none;
+  color:#c99da4;
+  cursor:pointer;
+  font-size:18px;
+  padding:0 3px;
+  transition:transform .3s;
+}
+
+.star-button:hover {
+  transform:rotate(35deg) scale(1.3);
+}
+
+.secret {
+  min-height:22px;
+  margin-top:16px;
+  font-family:var(--serif);
+  font-size:14px;
+  font-style:italic;
+  color:#a17c83;
+}
+
+.hero-scroll {
+  position:absolute;
+  bottom:28px;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:3px;
+}
+
+section {
+  padding:105px 0;
+  border-top:1px solid var(--line);
+}
+
+h2 {
+  font-family:var(--serif);
+  font-size:clamp(38px,6vw,65px);
+  font-weight:400;
+  letter-spacing:-2px;
+  line-height:1.08;
+  margin:25px 0 22px;
+}
+
+.intro {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+  max-width:510px;
+}
+
+.zodiac {
+  text-align:center;
+  background:rgba(255,255,255,.23);
+}
+
+.zodiac .intro {
+  margin:0 auto;
+}
+
+.zodiac-names {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:28px;
+  margin:45px auto 0;
+}
+
+.sign {
+  font-family:var(--serif);
+  font-size:clamp(23px,4vw,36px);
+}
+
+.sign small {
+  display:block;
+  font-family:Arial,sans-serif;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:1px;
+  margin-top:9px;
+}
+
+.zodiac-plus {
+  font-family:var(--serif);
+  font-size:34px;
+  color:var(--pink);
+}
+
+.orbit-scene {
+  height:260px;
+  width:min(570px,100%);
+  position:relative;
+  margin:40px auto 15px;
+}
+
+.orbit {
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  border:1px solid;
+  position:absolute;
+  top:30px;
+  transition:transform 1.5s cubic-bezier(.2,.8,.2,1);
+}
+
+.orbit.one {
+  left:calc(50% - 195px);
+  border-color:#dfa6ad;
+}
+
+.orbit.two {
+  right:calc(50% - 195px);
+  border-color:#a8bed6;
+}
+
+.orbit-dot {
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  position:absolute;
+  top:89px;
+}
+
+.one .orbit-dot {
+  right:14px;
+  background:var(--pink);
+  box-shadow:0 0 22px var(--pink);
+}
+
+.two .orbit-dot {
+  left:14px;
+  background:var(--blue);
+  box-shadow:0 0 22px var(--blue);
+}
+
+.orbit-star {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  color:#c39ca6;
+  font-size:25px;
+}
+
+.orbit-scene.active .one {
+  transform:translateX(38px);
+}
+
+.orbit-scene.active .two {
+  transform:translateX(-38px);
+}
+
+.orbit-caption {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.reasons {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+  margin-top:50px;
+}
+
+.reason {
+  padding-top:22px;
+  border-top:1px solid var(--line);
+}
+
+.number {
+  font-family:var(--serif);
+  color:var(--pink);
+  font-size:25px;
+}
+
+.reason h3 {
+  font-family:var(--serif);
+  font-size:24px;
+  font-weight:400;
+  margin:24px 0 12px;
+}
+
+.reason p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+}
+
+.highlight {
+  color:#a17c83;
+  font-style:italic;
+}
+
+.invitation {
+  text-align:center;
+  background:rgba(255,255,255,.3);
+}
+
+.invitation .intro {
+  margin:0 auto 40px;
+}
+
+.buttons {
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  padding:17px 26px;
+  border-radius:50px;
+  border:1px solid var(--line);
+  background:transparent;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  border-color:var(--ink);
+}
+
+.btn.dark {
+  background:var(--ink);
+  color:white;
+  border-color:var(--ink);
+}
+
+.btn.dark:hover {
+  background:transparent;
+  color:var(--ink);
+}
+
+.message {
+  max-width:490px;
+  margin:32px auto 0;
+  padding:27px;
+  background:rgba(255,255,255,.65);
+  border:1px solid var(--line);
+  font-family:var(--serif);
+  font-size:19px;
+  line-height:1.8;
+  animation:appear .45s ease both;
+}
+
+.message[hidden] { display:none; }
+
+.dismiss {
+  display:block;
+  margin:25px auto 0;
+  border:0;
+  background:none;
+  color:var(--muted);
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:5px;
+  font-size:12px;
+}
+
+.final {
+  text-align:center;
+  padding:125px 0;
+}
+
+.final h2 {
+  max-width:740px;
+  margin:25px auto;
+}
+
+.final .intro {
+  margin:0 auto 35px;
+}
+
+.copy-status {
+  min-height:22px;
+  margin-top:20px;
+  color:#a17c83;
+  font-size:12px;
+}
+
+footer {
+  padding:28px 0;
+  border-top:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(25px);
+  transition:opacity .8s,transform .8s;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@media(max-width:650px) {
+  .container { width:calc(100% - 34px); }
+  .hero { min-height:740px; }
+  .hero h1 { letter-spacing:-4px; }
+  .identity { gap:20px; }
+  .person { max-width:160px; }
+  .person-note { font-size:10px; }
+  section { padding:75px 0; }
+  .reasons { grid-template-columns:1fr; gap:35px; }
+  .buttons { flex-direction:column; }
+  .btn { width:100%; }
+  .orbit { width:135px;height:135px;top:50px; }
+  .orbit.one { left:calc(50% - 137px); }
+  .orbit.two { right:calc(50% - 137px); }
+  .orbit-dot { top:61px; }
+  .orbit-scene.active .one { transform:translateX(25px); }
+  .orbit-scene.active .two { transform:translateX(-25px); }
+  .orbit-scene { height:235px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+  .reveal { opacity:1;transform:none; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<nav>
+  <div class="logo">little <span>orbit.</span></div>
+  <div class="nav-label">A little cosmic coincidence</div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" style="border:0">
+
+  <div class="eyebrow">История, у которой есть два главных героя</div>
+
+  <h1>Влад <span class="plus">+</span> Милана</h1>
+
+  <div class="subtitle">Кажется, вам стоит познакомиться.</div>
+
+  <div class="identity">
+
+    <div class="person">
+      <div class="person-name">Влад · ♒</div>
+      <div class="person-note">
+        Чёрные джинсы, волнистые волосы,<br>
+        жвачка и сладкое.<br>
+        И, конечно, репчик.
+        <button class="gum" id="gum" aria-label="Секретная пасхалка">Жуём дальше →</button>
+      </div>
+    </div>
+
+    <div class="person">
+      <div class="person-name">Милана · ♎</div>
+      <div class="person-note">
+        20 октября.<br>
+        Весы, осеннее настроение<br>
+        и одна интересная возможность.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="secret" id="secret" aria-live="polite"></div>
+
+  <div class="hero-scroll">SCROLL TO DISCOVER ↓</div>
+</section>
+
+<!-- ZODIAC -->
+<section class="zodiac reveal">
+  <div class="section-label">01 / Звёзды говорят</div>
+
+  <h2>Две орбиты.<br>Один интересный шанс.</h2>
+
+  <p class="intro">
+    Влад — Водолей, 6 февраля.<br>
+    Милана — Весы, 20 октября.<br><br>
+    Воздушные знаки, которым может быть легко
+    найти общий язык. Один приносит идеи,
+    другая может добавить гармонии.
+    А дальше пусть всё решит живое общение.
+  </p>
+
+  <div class="zodiac-names">
+    <div class="sign">
+      ♒ Водолей
+      <small>6 февраля · Влад</small>
+    </div>
+
+    <div class="zodiac-plus">+</div>
+
+    <div class="sign">
+      ♎ Весы
+      <small>20 октября · Милана</small>
+    </div>
+  </div>
+
+  <div class="orbit-scene" id="orbits">
+    <div class="orbit one">
+      <div class="orbit-dot"></div>
+    </div>
+    <div class="orbit two">
+      <div class="orbit-dot"></div>
+    </div>
+    <div class="orbit-star">✧</div>
+  </div>
+
+  <div class="orbit-caption">
+    Сближение возможно. Совпадение — не обязательно.
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="reveal">
+  <div class="section-label">02 / Есть основания</div>
+
+  <h2>Почему это<br>может сработать?</h2>
+
+  <div class="reasons">
+
+    <article class="reason">
+      <div class="number">01</div>
+      <h3>В эфире — Радио</h3>
+      <p>
+        Влад способен поддержать разговор практически
+        на любую тему. Мемы, знания, истории —
+        <span class="highlight">Радио всегда найдёт волну.</span>
+      </p>
+    </article>
+
+    <article class="reason">
+      <div class="number">02</div>
+      <h3>Баланс стихий</h3>
+      <p>
+        Водолей и Весы — два воздушных знака.
+        Возможно, здесь найдётся место лёгкости,
+        любопытству и хорошему чувству юмора.
+      </p>
+    </article>
+
+    <article class="reason">
+      <div class="number">03</div>
+      <h3>Просто попробовать</h3>
+      <p>
+        Чёрные джинсы, жвачка, сладкое и
+        <span class="highlight">одна новая встреча.</span>
+        Иногда хорошие истории начинаются именно так.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<!-- PERSONAL MESSAGES -->
+<section class="invitation reveal" id="invitation">
+
+  <div class="section-label">03 / Это уже лично</div>
+
+  <h2>У нас тут<br>кое-что для вас.</h2>
+
+  <p class="intro">
+    Два маленьких послания для двух главных героев.
+    Каждый может открыть своё :)
+  </p>
+
+  <div class="buttons">
+    <button class="btn dark" id="vladBtn">
+      Влад, загляни →
+    </button>
+
+    <button class="btn" id="milanaBtn">
+      Милана, это для тебя →
+    </button>
+  </div>
+
+  <div class="message" id="message" hidden aria-live="polite"></div>
+
+  <button class="dismiss" id="dismiss">
+    Не сейчас
+  </button>
+
+</section>
+
+<!-- FINAL -->
+<section class="final reveal">
+
+  <div class="section-label">04 / Следующий ход за вами</div>
+
+  <h2>Если оба готовы — просто напишите друг другу.</h2>
+
+  <p class="intro">
+    Не нужно придумывать идеальную фразу.
+    Не нужно ждать знака от Вселенной.
+    Хотя звёзды свою маленькую подсказку уже дали.
+  </p>
+
+  <button class="btn dark" id="copyBtn">
+    Скопировать текст для первого сообщения
+  </button>
+
+  <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+
+</section>
+
+</main>
+
+<footer>
+  <span>Сделано с симпатией к хорошим совпадениям ♡</span>
+  <span>Без давления. Только хорошая идея.</span>
+</footer>
+
+</div>
+
+<script>
+const secret = document.getElementById('secret');
+
+// Пасхалка №1: жвачка
+document.getElementById('gum').addEventListener('click', () => {
+  secret.textContent = 'репчик, ЧУВАААККК 🔥';
+});
+
+// Пасхалка №2: секретное радио по клику на логотип
+document.querySelector('.logo').addEventListener('click', () => {
+  secret.textContent = '📻 Радио в эфире. Передаём сигнал Милане...';
+});
+
+// Персональные сообщения
+const message = document.getElementById('message');
+const dismiss = document.getElementById('dismiss');
+
+const notes = {
+  vlad:
+    'Влад, это не учения! Есть одна интересная идея: познакомиться с Миланой. Но сначала — проверка связи: жвачка на месте? Чёрные джинсы надеты? Репчик, ЧУВАААККК! А теперь можно просто написать «Привет» :)',
+
+  milana:
+    'Милана, привет! Есть один Водолей по имени Влад, который, кажется, заслуживает шанса на знакомство. 6 февраля против твоего 20 октября — звёзды решили устроить небольшую интригу. Но последнее слово, конечно, за тобой. ♡'
+};
+
+function showNote(text) {
+  message.hidden = false;
+  message.textContent = text;
+}
+
+document.getElementById('vladBtn').addEventListener('click', () => {
+  showNote(notes.vlad);
+});
+
+document.getElementById('milanaBtn').addEventListener('click', () => {
+  showNote(notes.milana);
+});
+
+dismiss.addEventListener('click', () => {
+  message.hidden = true;
+  dismiss.textContent = 'Ок, без давления';
+});
+
+// Копирование первого сообщения
+const firstMessage =
+  'Привет! :) Кажется, нам предложили познакомиться, ' +
+  'и я решил(а), что это довольно милая идея. ' +
+  'Как твои дела? Буду рад(а) пообщаться!';
+
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const status = document.getElementById('copyStatus');
+
+  try {
+    await navigator.clipboard.writeText(firstMessage);
+    status.textContent = 'Готово! Текст скопирован ♡';
+  } catch (error) {
+    const field = document.createElement('textarea');
+    field.value = firstMessage;
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+
+    try {
+      const copied = document.execCommand('copy');
+      status.textContent = copied
+        ? 'Готово! Текст скопирован ♡'
+        : 'Скопируй вручную: ' + firstMessage;
+    } catch {
+      status.textContent = 'Скопируй вручную: ' + firstMessage;
+    }
+
+    field.remove();
+  }
+});
+
+// Анимация появления блоков
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll('.reveal').forEach(element => {
+  revealObserver.observe(element);
+});
+
+// Сближение орбит при прокрутке
+const orbit = document.getElementById('orbits');
+
+const orbitObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    orbit.classList.toggle('active', entry.isIntersecting);
+  });
+}, {threshold:0.65});
+
+orbitObserver.observe(orbit);
+</script>
+
+</body>
+</html>
